@@ -43,26 +43,26 @@
 
 ## Phase 6: Stochastic Volatility
 
-- Heston Monte Carlo simulator
-- Correlated Brownian motions
-- Full truncation Euler discretization
-- Calibration objective against market option prices
+- Heston Monte Carlo simulator: complete
+- Correlated Brownian motions: complete
+- Full truncation Euler discretization: complete
+- Calibration objective against market option prices: complete
 
 ## Phase 7: Portfolio Risk
 
-- Position book and portfolio valuation
-- Aggregate Greeks
-- Scenario analysis
-- Stress tests
-- Historical VaR
-- Parametric VaR
-- Monte Carlo VaR
-- CVaR / expected shortfall
+- Position book and portfolio valuation: complete
+- Aggregate Greeks: complete
+- Scenario analysis: complete
+- Stress tests: complete
+- Historical VaR: complete
+- Parametric VaR: complete
+- Monte Carlo VaR: complete
+- CVaR / expected shortfall: complete
 
 ## Phase 8: Performance Engineering
 
-- Batch pricing
-- Thread pool for simulations
-- Cache-aware data layout
-- Benchmark suite
-- p50/p95/p99 latency reporting
+- Batch pricing: complete
+- Thread pool for simulations: complete
+- Cache-aware data layout: complete
+- Benchmark suite: complete
+- p50/p95/p99 latency reporting: complete

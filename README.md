@@ -20,6 +20,11 @@ Implemented:
 - Finite-difference PDE pricing with explicit, implicit, and Crank-Nicolson schemes
 - American option early exercise through PDE projection
 - Volatility surface construction, total-variance interpolation, smiles, term structures, and calendar-arbitrage checks
+- Heston stochastic-volatility Monte Carlo pricing for European vanilla options
+- Correlated Brownian shocks and full-truncation Euler variance discretization
+- Weighted Heston calibration objective against market option prices
+- Vanilla option portfolio valuation, aggregate Greeks, scenarios, stress tests, VaR, and expected shortfall
+- Batch Black-Scholes pricing, reusable thread pool, and latency-aware benchmark suite
 - No-arbitrage price bound checks
 - Unit tests using a dependency-free test harness
 - CLI-style example executable
@@ -63,6 +68,9 @@ qre_monte_carlo --product digital --type call --payout 10 --spot 100 --strike 10
 qre_monte_carlo --product barrier --barrier-type up-and-out --barrier 130 --type call --spot 100 --strike 100 --rate 0.05 --vol 0.20 --expiry 1 --paths 100000 --steps 252 --threads 0
 qre_pde --scheme crank-nicolson --type put --exercise american --spot 100 --strike 100 --rate 0.05 --dividend 0 --vol 0.20 --expiry 1 --spot-steps 400 --time-steps 800
 qre_vol_surface --strike 105 --expiry 0.75
+qre_heston --type call --spot 100 --strike 100 --rate 0.05 --dividend 0 --v0 0.04 --theta 0.04 --kappa 2 --xi 0.30 --rho -0.50 --expiry 1 --paths 100000 --steps 252
+qre_portfolio_risk
+qre_bs_benchmark
 ```
 
 Sample output:
@@ -76,11 +84,28 @@ Theta: -6.41402755
 Rho: 53.23248155
 ```
 
-Current smoke benchmark on the local MSYS2 GCC 16.1 build:
+Current smoke benchmark on the local Windows MSVC debug build:
 
 ```text
-Iterations: 2000000
-Prices/sec: 4233670.68
+Benchmark: black_scholes_batch
+Iterations: 1000
+Batch size: 2048
+Operations: 2048000
+Elapsed seconds: 0.3687
+Operations/sec: 5554532.4632
+Latency p50 ms: 0.3543
+Latency p95 ms: 0.4540
+Latency p99 ms: 0.6211
+
+Benchmark: black_scholes_batch_parallel
+Iterations: 1000
+Batch size: 2048
+Operations: 2048000
+Elapsed seconds: 0.2480
+Operations/sec: 8259203.4869
+Latency p50 ms: 0.2163
+Latency p95 ms: 0.3235
+Latency p99 ms: 0.4424
 ```
 
 Sample lattice output:
@@ -183,6 +208,41 @@ Used expiry extrapolation: false
 Calendar arbitrage free: true
 ```
 
+Sample Heston Monte Carlo output:
+
+```text
+Model: heston
+Price: 10.33985098
+Standard error: 0.04100432
+95% confidence low: 10.25948399
+95% confidence high: 10.42021798
+Paths: 100000
+Time steps: 252
+Seed: 42
+Antithetic variates: true
+Worker threads: 1
+Feller condition satisfied: true
+```
+
+Sample portfolio risk output:
+
+```text
+Portfolio value: 971.01610445
+Delta: 70.92467274
+Gamma: 1.26802070
+Vega: 2840.13191978
+Theta: -559.67669879
+Rho: 5921.90041556
+Scenario spot_down_10 P&L: -645.19545771
+Scenario spot_up_10 P&L: 769.14737570
+Historical 95% VaR: 351.46082775
+Historical 95% expected shortfall: 351.46082775
+Parametric 95% VaR: 146.97867320
+Parametric 95% expected shortfall: 184.31718584
+Monte Carlo 95% VaR: 141.47675388
+Monte Carlo 95% expected shortfall: 176.21014831
+```
+
 ## Roadmap
 
 See [docs/roadmap.md](docs/roadmap.md).
@@ -190,3 +250,6 @@ See [docs/lattice_pricing.md](docs/lattice_pricing.md) for the CRR tree notes.
 See [docs/monte_carlo.md](docs/monte_carlo.md) for Monte Carlo notes.
 See [docs/finite_difference.md](docs/finite_difference.md) for PDE solver notes.
 See [docs/volatility_surface.md](docs/volatility_surface.md) for volatility surface notes.
+See [docs/stochastic_volatility.md](docs/stochastic_volatility.md) for Heston model notes.
+See [docs/portfolio_risk.md](docs/portfolio_risk.md) for portfolio risk notes.
+See [docs/performance_engineering.md](docs/performance_engineering.md) for batch pricing and benchmark notes.
